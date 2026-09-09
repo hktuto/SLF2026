@@ -54,7 +54,7 @@ onMounted(() => {
 
 }
 html{
-  filter: grayscale(1);
+  /*filter: grayscale(1);*/
 }
 .desktopOnly{
   @media( max-width: 768px) {
