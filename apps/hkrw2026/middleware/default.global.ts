@@ -4,12 +4,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
     // might get an infinite redirect loop
 
 
-    // if to.path is home, add grayscale filter to body
-    if (to.path === '/') {
-      document.body.style.filter = 'grayscale(1)'
-    } else {
-      document.body.style.filter = 'none'
-    }
+
 
     if (to.path === '/event/520') {
       return navigateTo('/event/523')
