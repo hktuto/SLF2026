@@ -7,6 +7,8 @@ ignoredBuiltDependencies:
   - core-js-pure
   - esbuild
   - sharp
+  - "@parcel/watcher"
+  - vue-demi
 
 onlyBuiltDependencies:
   - "@swc/core"

@@ -12,7 +12,10 @@ const opened = ref(false);
 function itemClick(item: any) {
   const url = item.url ? item.url : item.url_EN ? tObj("url_", item) : "#";
 
-  if (url.includes("http")) {
+  // direct file links (e.g. /uploads/xxx.pdf) must not go through the router,
+  // otherwise client-side navigation hits 404; open them in a new tab instead
+  const isFileUrl = /\/uploads\//.test(url) || /\.(pdf|jpg|jpeg|png|gif|svg|webp|doc|docx|xls|xlsx|ppt|pptx|zip|mp3|mp4)$/i.test(url)
+  if (url.includes("http") || isFileUrl) {
     window.open(url, "_blank");
   } else {
     let path = url;

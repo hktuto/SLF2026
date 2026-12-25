@@ -45,7 +45,7 @@ function navigate(item: any) {
     :style="`--stroke-color: ${color}`"
   >
     <div v-if="img" class="imgContainer">
-      <NuxtImg class="mainImg" :src="imgUrlConverter(img)" />
+      <img class="mainImg" :src="imgUrlConverter(img)" />
       <div class="absoluteCOntainer">
         <img :src="imgUrlConverter(img)" alt="" />
       </div>

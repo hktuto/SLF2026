@@ -84,7 +84,7 @@ onMounted(() => {
       </div>
       <div v-if="data.data" class="booksGrid">
         <div v-for="book in data.data" :key="book.id" class="bookItem">
-           <NuxtImg class="mainImg" :src="imgUrlConverter(book.thumbnail.url)" />
+           <img class="mainImg" :src="imgUrlConverter(book.thumbnail.url)" />
            <div class="content">
              <div class="cat">{{tObj('category_', book)}}</div>
              <div class="bookTitle">{{tObj('title_', book)}}</div>

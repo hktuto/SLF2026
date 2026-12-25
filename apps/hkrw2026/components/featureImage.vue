@@ -1,8 +1,4 @@
 <script setup lang="ts">
-const {
-  public: { STRAPI_URL },
-} = useRuntimeConfig();
-
 const props = defineProps<{
   img: string;
   blurImage: string;
@@ -14,50 +10,11 @@ const props = defineProps<{
     <div class="featureContainer bgGradient">
       <div
         class="blurImage"
-        :style="`background-image:url(${STRAPI_URL + blurImage})`"
+        :style="`background-image:url(${imgUrlConverter(blurImage)})`"
       ></div>
       <div class="featureImage innerGrid">
-        <img :src="STRAPI_URL + img" alt="" />
+        <img :src="imgUrlConverter(img)" alt="" />
       </div>
     </div>
   </div>
 </template>
-
-<style scoped lang="scss">
-.featureContainer {
-  isolation: isolate;
-  position: relative;
-  .blurImage {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.5;
-    z-index: -1;
-    background-size: cover;
-    image-rendering: auto;
-    filter: blur(10px);
-  }
-}
-.featureImage {
-  width: 100%;
-  aspect-ratio: 16/9;
-  position: relative;
-  overflow: hidden;
-  // display: grid;
-  // place-items: center;
-  @media (min-width: 960px) {
-    /* aspect-ratio: initial; */
-    /* height: 480px; */
-  }
-  img {
-    height: 100%;
-    width: 100%;
-    margin: 0 auto;
-    display: block;
-    object-fit: contain;
-
-  }
-}
-</style>

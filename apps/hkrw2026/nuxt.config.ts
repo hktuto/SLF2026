@@ -30,32 +30,21 @@ export default defineNuxtConfig({
   },
   modules: [
     "@hypernym/nuxt-anime",
-    "@nuxtjs/strapi",
     "@element-plus/nuxt",
-    "@nuxt/image",
     "nuxt-gtag"
   ],
 
-  gtag: {
-      id: 'G-7JZWV60NKL'
-    },
+  // GA disabled for the static office build (content frozen snapshot)
+  // gtag: {
+  //     id: 'G-7JZWV60NKL'
+  //   },
 
   runtimeConfig: {
     public: {
-      STRAPI_URL: process.env.STRAPI_URL || "http://localhost:1338",
       siteName: "夏日圖書館節 2026",
       siteDescription:
         "The Hong Kong Public Libraries (HKPL) will organise the “Summer Library Festival 2026” under the theme “Happiness Trains – Discovering Treasures of the Soul” in this summertime. A series of reading events will be staged, encouraging all of us to cultivate a positive mindset and make happiness a nourishing part of our life by exploring and finding the small details in our daily routines. Upcoming diversified thematic talks, workshops, online videos, creative handicrafts and outreach activities, etc. will be offered, along with a variety of recommended reading materials, allowing participants to share the joy of leisure reading. All are welcome to join!",
     },
-  },
-
-  // gtag: {
-  //   id: "G-B3NESPXYME",
-  // },
-
-  strapi: {
-    version: "v5",
-    prefix: "/api",
   },
 
   compatibilityDate: "2025-04-02",

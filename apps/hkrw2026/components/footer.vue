@@ -29,7 +29,10 @@ function itemClick(item: any) {
     // split the hash from  item.url
     window.open(item.url, "_self");
   }
-  if (item.url.includes("http")) {
+  // direct file links (e.g. /uploads/xxx.pdf) must not go through the router,
+  // otherwise client-side navigation hits 404; open them in a new tab instead
+  const isFileUrl = /\/uploads\//.test(item.url) || /\.(pdf|jpg|jpeg|png|gif|svg|webp|doc|docx|xls|xlsx|ppt|pptx|zip|mp3|mp4)$/i.test(item.url);
+  if (item.url.includes("http") || isFileUrl) {
     window.open(item.url, "_blank");
   } else {
     router.push({

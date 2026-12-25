@@ -1,8 +1,5 @@
 <script setup lang="ts">
 const { find } = useStrapi();
-const {
-  public: { STRAPI_URL },
-} = useRuntimeConfig();
 const route = useRoute();
 const { currentLang } = useLang({});
 const displayMenu = computed(() => {

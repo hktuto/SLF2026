@@ -16,7 +16,7 @@
     "@strapi/plugin-users-permissions": "5.36.0",
     "@strapi/provider-upload-local": "^5.36.0",
     "@strapi/strapi": "5.36.0",
-    "better-sqlite3": "11.3.0",
+    "better-sqlite3": "12.11.1",
     "pg": "^8.11.5",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
