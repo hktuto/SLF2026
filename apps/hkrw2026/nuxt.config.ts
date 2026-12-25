@@ -34,10 +34,9 @@ export default defineNuxtConfig({
     "nuxt-gtag"
   ],
 
-  // GA disabled for the static office build (content frozen snapshot)
-  // gtag: {
-  //     id: 'G-7JZWV60NKL'
-  //   },
+  gtag: {
+      id: 'G-7JZWV60NKL'
+    },
 
   runtimeConfig: {
     public: {
