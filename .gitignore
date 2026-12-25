@@ -22,3 +22,9 @@ yarn-error.log*
 
 # Strapi updater
 .strapi-updater.json
+
+# verify-static screenshots
+apps/hkrw2026/scripts/shots/
+
+# media is not carried in the repo — pulled from live admin via scripts/pull-media.mjs
+apps/hkrw2026/public/uploads/
