@@ -1,21 +1,7 @@
 module.exports = {
   apps: [
-    {
-      name: "slf2026-backend",
-      script: "pnpm",
-      args: "start:backend",
-      env: {
-        NODE_ENV: "production",
-        HOST: "0.0.0.0",
-        PORT: 1338,
-        APP_KEYS: "toBeModified1,toBeModified2",
-        API_TOKEN_SALT: "tobemodified",
-        ADMIN_JWT_SECRET: "tobemodified",
-        TRANSFER_TOKEN_SALT: "tobemodified",
-        JWT_SECRET: "tobemodified",
-        FRONT_URL: "https://slf2026.readingpromotion.gov.hk",
-      },
-    },
+    // Static office version: Strapi runtime dependency removed, pm2 only starts frontend.
+    // (Backend Strapi app removed; if it is still on the server running, run `pm2 delete slf2026-backend` once)
     {
       name: "slf2026-frontend",
       script: "./apps/hkrw2026/.output/server/index.mjs",
@@ -26,7 +12,6 @@ module.exports = {
       env: {
         NODE_ENV: "production",
         PORT: 3001,
-        STRAPI_URL: "https://slf2026-admin.readingpromotion.gov.hk",
       },
       // Log files
       log_file: "./logs/frontend_combined.log",
